@@ -1,40 +1,17 @@
 import { z } from "zod";
 
-const listProductsSchema = z.object({
-    nome: z.string().min(3, "O nome do produto deve ter pelo menos 3 caracteres"),
-    preco: z.number().positive("O preço deve ser positivo"),
-    quantity: z.number().int().positive("A quantidade deve ser positiva"),
-    category: z.array(z.string(), "A categoria deve ser descrita em formato de texto").min(1, "O produto deve conter ao minimo uma categoria"),
+const userSchema = z.object({
+    name: z.string().min(2),
+    workDays: z.array (
+        z.string().transform(day => day.slice(0,3).toLowerCase())
+        // Basicamente nessa transformação acima pegamos os elementos entre as posições 0 e 3 dos dias da semana e mantemos o padrão para lowercase
+        )
 })
 
-const cartSchema = z.array(
-    z.object({
-        clientId: z.uuid(),
-        products: z.array(listProductsSchema).min(1, "O carrinho deve ter pelo menos 1 produto"),
-    })
-);
-
-
-const { success, error } = cartSchema.safeParse([
-    {
-        clientId: "550e8400-e29b-41d4-a716-446655440000",
-        products: [
-            {
-                nome: "Notebook",
-                preco: 3500,
-                quantity: 1,
-                category: ["Eletrônicos", "Informática"],
-            },
-            {
-                nome: "Mouse Gamer",
-                preco: 150,
-                quantity: 2,
-                category: ["Periféricos"],
-            },
-        ],
-    },
-]);
-
-if (!success) {
-    console.dir(error.issues[0]?.message);
+const user = {
+    name: "Zé",
+    workDays: ["seGunda", "tErça", "quartA", "Quinta"]
 }
+
+const { success, data } = userSchema.safeParse(user)
+console.log(data)

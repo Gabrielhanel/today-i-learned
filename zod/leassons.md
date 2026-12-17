@@ -28,3 +28,13 @@ Agora, precisamos criar um schema para validar um objeto que representa um usuar
   O carrinho em si deve ter: 
   - produtos: array com pelo menos 1 produto
   - clientId: string no formato UUID
+
+## Exercicio 4
+
+Aprenderemos sobre transformações (refinamentos) e validações personalizadas.
+
+Crie um schema para validar um pedido de pizza com as seguintes regras:
+
+1. Tamanho: Deve ser "P", "M" ou "G"
+2. Sabor: String com pelo menos 1 caractere 
+3. 
