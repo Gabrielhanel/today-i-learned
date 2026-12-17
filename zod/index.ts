@@ -1,17 +1,29 @@
-import { z } from "zod";
+import { size, z } from "zod"
 
-const userSchema = z.object({
-    name: z.string().min(2),
-    workDays: z.array (
-        z.string().transform(day => day.slice(0,3).toLowerCase())
-        // Basicamente nessa transformação acima pegamos os elementos entre as posições 0 e 3 dos dias da semana e mantemos o padrão para lowercase
-        )
+const orderSchema = z.object({
+    size: z.enum(["P", "M", "G"]),
+    flavor: z.string().min(3),
+    extras: z.array(z.string().min(1)).optional(),   
+    price: z.number().optional()
+}).transform( order => {
+    const basePrice = {
+        "P": 20,
+        "M": 30,
+        "G": 40
+    } [order.size]
+
+    const extrasPrice = (order.extras?.length || 0) * 5
+
+    return {
+        ...order,
+        price: basePrice + extrasPrice
+    }
 })
 
-const user = {
-    name: "Zé",
-    workDays: ["seGunda", "tErça", "quartA", "Quinta"]
+const order = {
+    size: "G",
+    flavor: "Calabresa",
 }
 
-const { success, data } = userSchema.safeParse(user)
+const { success , data} = orderSchema.safeParse(order)
 console.log(data)

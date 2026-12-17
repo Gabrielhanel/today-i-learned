@@ -37,4 +37,11 @@ Crie um schema para validar um pedido de pizza com as seguintes regras:
 
 1. Tamanho: Deve ser "P", "M" ou "G"
 2. Sabor: String com pelo menos 1 caractere 
-3. 
+3. Extras: array de strings opcional
+4. Preço: numero que deve ser calculado automaticamente baseado em: 
+    - P: R$ 20,00
+    - M: R$ 30,00
+    - G: R$ 40,00
+    - Cada extra adiciona R$ 5,00
+
+    Use o metodo `.transform()` para calcular o preço automaticamente 
