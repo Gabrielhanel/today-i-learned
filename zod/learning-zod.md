@@ -37,3 +37,44 @@ const user = {
 const { success, data } = userSchema.safeParse(user)
 console.log(data)
 ```
+
+## Refinamento 
+
+* O Zod fornece lógica de validação personalizada por meio de refinamentos. Ele permite adicionar critérios de validação personalizados que não são cobertos pelos métodos integrados do Zod. Observe o exemplo abaixo, onde validamos a url de instagram através do refinamento:
+
+``` ts
+import { z } from "zod"
+
+const userSchema = z.object({
+    name: z.string().min(2),
+    instagram: z.url().refine(url => url.includes('instagram.com'), {message: 'Instagram URL must invlude instagram.com'}).optional()
+})
+
+const user = {
+    name: "João",
+    instagram: "https://www.instagam.com/joao_123/"
+}
+
+const { success, error } = userSchema.safeParse(user)
+console.log(success, error)
+```
+
+No caso acima, declaramos no objeto user uma url incorreta, "instagam.com"
+
+Nesse caso, o zod nos retornou o seguinte erro:
+
+``` bash
+false [ZodError: [
+  {
+    "code": "custom",
+    "path": [
+      "instagram"
+    ],
+    "message": "Instagram URL must invlude instagram.com"
+  }
+]]
+```
+
+Caso ajustassemos a url, o mesmo nos retorna undefined (para o caso de erro), ou seja, a validação passa.
+
+* O `.refine()` não serve pra devolver o dado tratado, apenas para realizar a verificação, e, se necessário, disparar o erro.

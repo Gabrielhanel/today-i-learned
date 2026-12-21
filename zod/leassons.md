@@ -45,3 +45,17 @@ Crie um schema para validar um pedido de pizza com as seguintes regras:
     - Cada extra adiciona R$ 5,00
 
     Use o metodo `.transform()` para calcular o preço automaticamente 
+
+## EXERCÍCIO 5:
+
+Validação de Dados Complexos
+
+Vamos criar um schema para validar um formulário de cadastro de desenvolvedor com validações condicionais:
+
+* Nome completo com no mínimo 5 caracteres
+* Email válido
+* Linguagem de programação principal (obrigatório)
+* Senioridade: Junior, Pleno ou Senior
+  * Se for Senior, precisa ter:
+    * Tempo de experiência (mínimo 5 anos)
+    * Pelo menos 2 tecnologias avançadas
